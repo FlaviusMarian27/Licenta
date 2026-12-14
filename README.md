@@ -41,7 +41,7 @@ The company (fictional, name TBD) is an **automotive supplier** with a headquart
 
 ## Current topology
 
-[Current topology](https://claude.ai/chat/topologieCurenta.png)
+![Current topology](topologieCurenta.png)
 
 ### Devices
 
