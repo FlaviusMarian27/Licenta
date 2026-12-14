@@ -6,7 +6,14 @@
 
 This project builds the complete network of a medium-sized company in **GNS3**, treated as a **product delivered to a client**: design, implementation, hardening and administration. Network configuration and administration are automated with a **Python** application.
 
-The topology is designed from scratch. It started from the network built during a summer internship, but the design here is far more complex: multiple buildings, a remote production site, redundancy, per-department segmentation and management services.
+The topology is designed from scratch. It started from the network built during a summer internship, but the design here is far more complex: multiple buildings, a remote production site, two Internet providers, redundancy, per-department segmentation and management services.
+
+## Project documents
+
+|Stage|Document|Contents|
+|---|---|---|
+|1|[Etapa1-Topologie.pdf](https://claude.ai/chat/docs/Etapa1-Topologie.pdf)|Scenario, architecture, topology and design decisions|
+|2|[Etapa2-Adresare-VLAN.pdf](https://claude.ai/chat/docs/Etapa2-Adresare-VLAN.pdf)|Changes since stage 1, address ranges, VLANs, VLSM, link addressing|
 
 ## Scenario
 
@@ -19,50 +26,102 @@ The company (fictional, name TBD) is an **automotive supplier** with a headquart
 |**Building C**|HQ campus|Quality, Guest (visitors)|
 |**Hall D**|Remote site (Deva)|Production, Logistics, OT devices (PLCs, HMI)|
 |**Admin (NOC)**|Integrator's office|Remote network administration via VPN|
-|**ISP**|Provider|Simulated Internet service provider, real Internet access via NAT|
+|**ISP1, ISP2**|Providers|Two simulated Internet providers, connected to each other|
 
 ## Architecture
 
 - **Hierarchical campus:** Building A hosts a redundant _collapsed core_ (two L3 switches with EtherChannel and HSRP). Buildings B and C each have an L3 distribution switch connected to **both** core switches over routed links (OSPF).
 - **Each department has its own VLAN and subnet.** Inter-department traffic is routed on the L3 switches and controlled with ACLs.
 - **Risk-based access layer:** zones with a security role (servers, IT/R&D, Guest) use Cisco access switches with full L2 security; low-risk office zones use simple switches with one VLAN per switch, to save resources.
-- **The edge router (R-EDGE)** handles Internet access, NAT/PAT, static NAT for the DMZ and perimeter filtering.
+- **Dual-homed Internet access:** the HQ (R-EDGE), Hall D and the NOC are each connected to **both** providers, with a backup route that takes over if ISP1 fails.
+- **The edge router (R-EDGE)** handles NAT/PAT, static NAT for the DMZ and perimeter filtering.
 - **Hall D** has its own router, using _router-on-a-stick_ for inter-VLAN routing, and an isolated OT network.
-- **Remote sites** (Hall D, Admin NOC) reach the headquarters through the ISP over VPN tunnels.
+- **Remote sites** (Hall D, Admin NOC) reach the headquarters over VPN tunnels.
+- **Real Internet access** (GNS3 NAT node) is attached only to the NOC development station, for installing packages. It is a lab tool, not part of the designed network.
 
 ## Current topology
 
-![Current topology](topologieCurenta.png)
+[Current topology](https://claude.ai/chat/topologieCurenta.png)
 
 ### Devices
 
 |Role|Platform|Count|
 |---|---|---|
-|Routers (R-EDGE, ISP, R-HALA-D, R-ADMIN)|Cisco IOSv 15.9(3)M6|4|
+|Routers (R-EDGE, R-HALA-D, R-ADMIN, ISP1, ISP2)|Cisco IOSv 15.9(3)M6|5|
 |Managed switches (core, distribution, servers, IT/R&D, Guest)|Cisco IOSvL2 15.2|7|
-|Simple switches (office departments, Hall D)|GNS3 Ethernet switch|10|
+|Simple switches (office departments, Quality, Hall D)|GNS3 Ethernet switch|10|
 |Servers (SRV-DNS, SRV-LOG, SRV-MGMT, SRV-FILE, WEB-DMZ)|Docker `debian:bookworm`|5|
 |Full Linux hosts (ADMIN-IT, NOC-PC1)|Debian 12.6 (QEMU)|2|
 |End hosts (PCs, laptops, printers, IoT, PLCs, HMI, test bench)|VPCS|32|
-|Internet access|GNS3 NAT node|1|
+|Real Internet access (lab tool)|GNS3 NAT node|1|
 
-With everything running, the lab uses about **9.5 GB of RAM**.
+With everything running, the lab uses about **half of 16 GB RAM** and under 10% CPU.
+
+## Addressing plan
+
+Full details (gateways, DHCP pools, link and public addresses) are in the [stage 2 document](https://claude.ai/chat/docs/Etapa2-Adresare-VLAN.pdf).
+
+Internal addresses follow **`10.<building>.<VLAN>.<host>`**: for example, `10.2.22.15` is Building B, VLAN 22 (Finance), host 15.
+
+### Address ranges
+
+|Block|Used for|
+|---|---|
+|`10.1.0.0/16`|Building A|
+|`10.2.0.0/16`|Building B|
+|`10.3.0.0/16`|Building C|
+|`10.4.0.0/16`|Hall D (Deva)|
+|`10.5.0.0/16`|NOC|
+|`10.99.0.0/16`|Management (VLAN 99), one /27 per building|
+|`172.16.0.0/24`|DMZ|
+|`10.254.0.0/24`|VPN tunnels (/30)|
+|`10.255.0.0/24`|Routed links between devices (/30)|
+|`10.255.255.0/24`|Loopbacks (/32, OSPF router IDs)|
+|`203.0.113.0/24`|ISP1 public space (RFC 5737)|
+|`198.51.100.0/24`|ISP2 public space (RFC 5737)|
+|`192.0.2.0/24`|"Internet": ISP1 ↔ ISP2 link and INTERNET-USER (RFC 5737)|
+
+### VLANs and subnets (VLSM)
+
+The first digit of a VLAN ID is the building (1x = A, 2x = B, 3x = C, 4x = D). VLANs end at each building's L3 device; only routed traffic crosses between buildings.
+
+|VLAN|Name|Building|Est. devices|Subnet|Gateway|
+|---|---|---|---|---|---|
+|10|SERVERE|A|8|`10.1.10.0/28`|`.1` (HSRP)|
+|11|IT|A|10|`10.1.11.0/28`|`.1` (HSRP)|
+|12|RD|A|45|`10.1.12.0/26`|`.1` (HSRP)|
+|20|CONDUCERE|B|8|`10.2.20.0/28`|`.1`|
+|21|HR|B|8|`10.2.21.0/28`|`.1`|
+|22|FINANCIAR|B|20|`10.2.22.0/27`|`.1`|
+|23|VANZARI|B|28|`10.2.23.0/27`|`.1`|
+|24|IOT|B|10|`10.2.24.0/28`|`.1`|
+|30|CALITATE|C|25|`10.3.30.0/27`|`.1`|
+|31|GUEST|C|100|`10.3.31.0/25`|`.1`|
+|40|PRODUCTIE|D|50|`10.4.40.0/26`|`.1`|
+|41|LOGISTICA|D|20|`10.4.41.0/27`|`.1`|
+|42|OT|D|25|`10.4.42.0/27`|`.1`|
+|99|MANAGEMENT|all|—|`10.99.<building>.0/27`|`.1`|
+|999|NATIVE|trunks|—|unused native VLAN|—|
+|666|BLACKHOLE|unused ports|—|—|—|
+
+In Building A the gateway is redundant (HSRP: `.1` virtual, `.2` SW-CORE1, `.3` SW-CORE2). Static devices use `.2–.5` (`.4–.5` in A); DHCP starts at `.6`.
 
 ## Port mapping
 
-Generated from the GNS3 project file. Cisco ports are `GiX/Y`; GNS3 simple switch ports are `eX`.
+Cisco ports are `GiX/Y`; GNS3 simple switch ports are `eX`. Each link is listed once. Links added in stage 2 are marked _(new)_.
 
-### Internet and ISP
+### Internet providers
 
 |Device|Port|Connected to|Remote port|
 |---|---|---|---|
-|ISP|Gi0/0|R-EDGE|Gi0/0|
-|ISP|Gi0/1|NAT1 (real Internet)|nat0|
-|ISP|Gi0/2|INTERNET-USER|e0|
-|ISP|Gi0/3|R-HALA-D|Gi0/0|
-|ISP|Gi0/4|_free_||
-|ISP|Gi0/5|R-ADMIN|Gi0/0|
-|ISP|Gi0/6 – Gi0/7|_free_||
+|ISP1-Digi|Gi0/0|ISP2-Vodafone|Gi0/0 _(new)_|
+|ISP1-Digi|Gi0/1|R-EDGE|Gi0/0 _(new)_|
+|ISP1-Digi|Gi0/2|R-HALA-D|Gi0/2 _(new)_|
+|ISP1-Digi|Gi0/3|R-ADMIN|Gi0/0 _(new)_|
+|ISP1-Digi|Gi0/4|INTERNET-USER|e0 _(new)_|
+|ISP2-Vodafone|Gi0/1|R-EDGE|Gi0/4 _(new)_|
+|ISP2-Vodafone|Gi0/2|R-HALA-D|Gi0/0 _(new)_|
+|ISP2-Vodafone|Gi0/3|R-ADMIN|Gi0/3 _(new)_|
 
 ### Building A
 
@@ -70,155 +129,107 @@ Generated from the GNS3 project file. Cisco ports are `GiX/Y`; GNS3 simple switc
 
 |Device|Port|Connected to|Remote port|
 |---|---|---|---|
-|R-EDGE|Gi0/0|ISP|Gi0/0|
+|R-EDGE|Gi0/0|ISP1-Digi|Gi0/1 _(new)_|
 |R-EDGE|Gi0/1|SW-CORE1|Gi0/0|
 |R-EDGE|Gi0/2|SW-CORE2|Gi0/0|
 |R-EDGE|Gi0/3|WEB-DMZ|eth0|
-|SW-CORE1|Gi0/0|R-EDGE|Gi0/1|
-|SW-CORE1|Gi0/1|SW-CORE2|Gi0/1 _(EtherChannel)_|
-|SW-CORE1|Gi0/2|SW-CORE2|Gi0/2 _(EtherChannel)_|
+|R-EDGE|Gi0/4|ISP2-Vodafone|Gi0/1 _(new)_|
+|SW-CORE1|Gi0/1|SW-CORE2|Gi0/1|
+|SW-CORE1|Gi0/2|SW-CORE2|Gi0/2|
 |SW-CORE1|Gi0/3|SW-MAIN-B|Gi0/0|
 |SW-CORE1|Gi1/0|SW-MAIN-C|Gi0/0|
 |SW-CORE1|Gi1/1|SW-TEHNIC|Gi0/0|
 |SW-CORE1|Gi1/2|SW-SERVER|Gi0/0|
-|SW-CORE2|Gi0/0|R-EDGE|Gi0/2|
-|SW-CORE2|Gi0/1|SW-CORE1|Gi0/1 _(EtherChannel)_|
-|SW-CORE2|Gi0/2|SW-CORE1|Gi0/2 _(EtherChannel)_|
 |SW-CORE2|Gi0/3|SW-MAIN-B|Gi0/3|
 |SW-CORE2|Gi1/0|SW-MAIN-C|Gi0/3|
 |SW-CORE2|Gi1/1|SW-TEHNIC|Gi0/1|
 |SW-CORE2|Gi1/2|SW-SERVER|Gi0/1|
 
-#### Servers (SW-SERVER)
-
-|Port|Connected to|Remote port|
-|---|---|---|
-|Gi0/0|SW-CORE1|Gi1/2|
-|Gi0/1|SW-CORE2|Gi1/2|
-|Gi1/0|SRV-DNS|eth0|
-|Gi1/1|SRV-LOG|eth0|
-|Gi1/2|SRV-MGMT|eth0|
-|Gi1/3|SRV-FILE|eth0|
-
-#### IT and R&D (SW-TEHNIC)
-
-|Port|Connected to|Remote port|Zone|
-|---|---|---|---|
-|Gi0/0|SW-CORE1|Gi1/1|uplink|
-|Gi0/1|SW-CORE2|Gi1/1|uplink|
-|Gi1/0|PC1-IT|e0|IT|
-|Gi1/1|ADMIN-IT|ens4|IT|
-|Gi2/0|PC1-RD|e0|R&D|
-|Gi2/1|PC2-RD|e0|R&D|
-|Gi2/2|BANC-TEST|e0|R&D|
-
-#### DMZ
+#### Servers and IT/R&D
 
 |Device|Port|Connected to|Remote port|
 |---|---|---|---|
-|WEB-DMZ|eth0|R-EDGE|Gi0/3|
+|SW-SERVER|Gi0/0|SW-CORE1|Gi1/2|
+|SW-SERVER|Gi0/1|SW-CORE2|Gi1/2|
+|SW-SERVER|Gi1/0|SRV-DNS|eth0|
+|SW-SERVER|Gi1/1|SRV-LOG|eth0|
+|SW-SERVER|Gi1/2|SRV-MGMT|eth0|
+|SW-SERVER|Gi1/3|SRV-FILE|eth0|
+|SW-TEHNIC|Gi0/0|SW-CORE1|Gi1/1|
+|SW-TEHNIC|Gi0/1|SW-CORE2|Gi1/1|
+|SW-TEHNIC|Gi1/0|PC1-IT|e0|
+|SW-TEHNIC|Gi1/1|ADMIN-IT|ens4|
+|SW-TEHNIC|Gi2/0|PC1-RD|e0|
+|SW-TEHNIC|Gi2/1|PC2-RD|e0|
+|SW-TEHNIC|Gi2/2|BANC-TEST|e0|
 
 ### Building B
 
-#### Distribution (SW-MAIN-B)
-
-|Port|Connected to|Remote port|Zone|
+|Device|Port|Connected to|Remote port|
 |---|---|---|---|
-|Gi0/0|SW-CORE1|Gi0/3|uplink|
-|Gi0/3|SW-CORE2|Gi0/3|uplink|
-|Gi1/0|SW-COND|e0|Management|
-|Gi1/1|SW-BUC|e0|Kitchen (IoT)|
-|Gi1/2|SW-HR|e0|HR|
-|Gi1/3|SW-FIN|e0|Finance|
-|Gi2/0|SW-VNZ|e0|Sales|
-
-#### Department switches
-
-|Switch|Port|Connected to|Remote port|
-|---|---|---|---|
-|SW-COND|e0|SW-MAIN-B|Gi1/0|
+|SW-MAIN-B|Gi0/0|SW-CORE1|Gi0/3|
+|SW-MAIN-B|Gi0/3|SW-CORE2|Gi0/3|
+|SW-MAIN-B|Gi1/0|SW-COND|e0|
+|SW-MAIN-B|Gi1/1|SW-BUC|e0|
+|SW-MAIN-B|Gi1/2|SW-HR|e0|
+|SW-MAIN-B|Gi1/3|SW-FIN|e0|
+|SW-MAIN-B|Gi2/0|SW-VNZ|e0|
 |SW-COND|e1|PC-Director|e0|
 |SW-COND|e2|PC-asistent/secretar|e0|
 |SW-COND|e3|Imprimanta|e0|
-|SW-HR|e0|SW-MAIN-B|Gi1/2|
 |SW-HR|e1|PC1-HR|e0|
 |SW-HR|e2|PC2-HR|e0|
-|SW-FIN|e0|SW-MAIN-B|Gi1/3|
 |SW-FIN|e1|PC1-FIN|e0|
 |SW-FIN|e2|PC2-FIN|e0|
-|SW-VNZ|e0|SW-MAIN-B|Gi2/0|
 |SW-VNZ|e1|LAPTOP-VNZ|e0|
 |SW-VNZ|e2|PC1-VNZ|e0|
-|SW-BUC|e0|SW-MAIN-B|Gi1/1|
 |SW-BUC|e1|TV|e0|
 |SW-BUC|e2|ESPRESSOR|e0|
 
 ### Building C
 
-#### Distribution (SW-MAIN-C)
-
-|Port|Connected to|Remote port|Zone|
+|Device|Port|Connected to|Remote port|
 |---|---|---|---|
-|Gi0/0|SW-CORE1|Gi1/0|uplink|
-|Gi0/1|SW-CALITATE|e0|Quality|
-|Gi0/2|SW-GUEST|Gi0/0|Guest|
-|Gi0/3|SW-CORE2|Gi1/0|uplink|
-
-#### Quality (SW-CALITATE)
-
-|Port|Connected to|Remote port|
-|---|---|---|
-|e0|SW-MAIN-C|Gi0/1|
-|e1|PC1-CAL|e0|
-|e2|PC2-CAL|e0|
-|e3|PC3-CAL|e0|
-|e4|PRINTER-CAL|e0|
-
-#### Guest (SW-GUEST)
-
-|Port|Connected to|Remote port|
-|---|---|---|
-|Gi0/0|SW-MAIN-C|Gi0/2|
-|Gi0/1|Calculator-Prezentare|e0|
-|Gi0/2|LAPTOP-G1|e0|
-|Gi0/3|LAPTOP-G2|e0|
-|Gi1/0|LAPTOP-G3|e0|
+|SW-MAIN-C|Gi0/0|SW-CORE1|Gi1/0|
+|SW-MAIN-C|Gi0/1|SW-CALITATE|e0|
+|SW-MAIN-C|Gi0/2|SW-GUEST|Gi0/0|
+|SW-MAIN-C|Gi0/3|SW-CORE2|Gi1/0|
+|SW-CALITATE|e1|PC1-CAL|e0|
+|SW-CALITATE|e2|PC2-CAL|e0|
+|SW-CALITATE|e3|PC3-CAL|e0|
+|SW-CALITATE|e4|PRINTER-CAL|e0|
+|SW-GUEST|Gi0/1|Calculator-Prezentare|e0|
+|SW-GUEST|Gi0/2|LAPTOP-G1|e0|
+|SW-GUEST|Gi0/3|LAPTOP-G2|e0|
+|SW-GUEST|Gi1/0|LAPTOP-G3|e0|
 
 ### Hall D (Deva)
 
-#### Router and distribution
-
 |Device|Port|Connected to|Remote port|
 |---|---|---|---|
-|R-HALA-D|Gi0/0|ISP|Gi0/3|
-|R-HALA-D|Gi0/1|SW-MAIN-D|e0 _(trunk, router-on-a-stick)_|
-|SW-MAIN-D|e0|R-HALA-D|Gi0/1|
+|R-HALA-D|Gi0/0|ISP2-Vodafone|Gi0/2 _(new)_|
+|R-HALA-D|Gi0/1|SW-MAIN-D|e0|
+|R-HALA-D|Gi0/2|ISP1-Digi|Gi0/2 _(new)_|
 |SW-MAIN-D|e1|SW1-PROD|e0|
 |SW-MAIN-D|e2|SW2-LOG|e0|
 |SW-MAIN-D|e3|SW3-DIS|e0|
-
-#### Zone switches
-
-|Switch|Port|Connected to|Remote port|Zone|
-|---|---|---|---|---|
-|SW1-PROD|e0|SW-MAIN-D|e1|uplink|
-|SW1-PROD|e1|PC1-PROD|e0|Production|
-|SW1-PROD|e2|PC2-PROD|e0|Production|
-|SW2-LOG|e0|SW-MAIN-D|e2|uplink|
-|SW2-LOG|e1|PC1-LOG|e0|Logistics|
-|SW2-LOG|e2|PRINTER-LOG|e0|Logistics|
-|SW3-DIS|e0|SW-MAIN-D|e3|uplink|
-|SW3-DIS|e1|PLC1|e0|OT|
-|SW3-DIS|e2|PLC2|e0|OT|
-|SW3-DIS|e3|HMI-1|e0|OT|
+|SW1-PROD|e1|PC1-PROD|e0|
+|SW1-PROD|e2|PC2-PROD|e0|
+|SW2-LOG|e1|PC1-LOG|e0|
+|SW2-LOG|e2|PRINTER-LOG|e0|
+|SW3-DIS|e1|PLC1|e0|
+|SW3-DIS|e2|PLC2|e0|
+|SW3-DIS|e3|HMI-1|e0|
 
 ### Admin (NOC)
 
 |Device|Port|Connected to|Remote port|
 |---|---|---|---|
-|R-ADMIN|Gi0/0|ISP|Gi0/5|
+|R-ADMIN|Gi0/0|ISP1-Digi|Gi0/3 _(new)_|
 |R-ADMIN|Gi0/1|NOC-PC1|ens4|
 |R-ADMIN|Gi0/2|NOC-PC2|e0|
+|R-ADMIN|Gi0/3|ISP2-Vodafone|Gi0/3 _(new)_|
+|NOC-PC1|ens5|NAT1|nat0 _(new)_|
 
 ## Scope (CCNA modules 1–3)
 
@@ -226,8 +237,8 @@ Generated from the GNS3 project file. Cisco ports are `GiX/Y`; GNS3 simple switc
 |---|---|
 |**ITN**|IPv4 addressing plan with VLSM, basic configuration and hardening (SSH), static and default routes, DHCPv4 (server and relay)|
 |**SRWE**|VLANs and 802.1Q trunks, inter-VLAN routing (SVIs and router-on-a-stick), Rapid PVST+, PortFast, BPDU guard, EtherChannel (LACP), HSRP, port security, DHCP snooping|
-|**ENSA**|OSPF (possibly multi-area), standard/extended/named ACLs, NAT/PAT and static NAT, NTP, syslog, SNMP, CDP/LLDP, site-to-site VPN (GRE/IPsec)|
-|**Optional**|Dedicated DMZ firewall, BGP towards the ISP, QoS (theoretical)|
+|**ENSA**|OSPF (multi-area, one area per building), standard/extended/named ACLs, NAT/PAT and static NAT, floating static routes for ISP failover, NTP, syslog, SNMP, CDP/LLDP, site-to-site VPN (GRE/IPsec)|
+|**Optional**|Dedicated DMZ firewall, BGP towards the ISPs, QoS (theoretical)|
 |**Extension**|IPv6 dual-stack and an analysis of IPv6-specific security risks|
 
 Wireless is out of scope, since GNS3 does not simulate it well.
@@ -239,7 +250,7 @@ An application that:
 - **generates** device configurations from templates;
 - **pushes** configurations to devices over SSH;
 - **backs up** configurations periodically;
-- **verifies** network state (interfaces, OSPF neighbors, connectivity).
+- **verifies** network state (interfaces, OSPF neighbors, connectivity) and security compliance.
 
 It is developed on ADMIN-IT (inside the company) and then run from NOC-PC1 (the integrator's office) over the VPN.
 
@@ -254,12 +265,12 @@ It is developed on ADMIN-IT (inside the company) and then run from NOC-PC1 (the 
 ## Status
 
 - [x] Project proposal approved
-- [x] Overall architecture defined
-- [x] Buildings A, B and C placed and cabled in GNS3
-- [x] Internet edge (R-EDGE, ISP, NAT) and DMZ placed
-- [x] Hall D (Deva) and Admin NOC placed
-- [ ] Addressing plan and VLANs
-- [ ] Staged configuration (ITN → SRWE → ENSA)
+- [x] Stage 1: topology designed and cabled in GNS3 (Buildings A, B, C, Hall D, NOC, DMZ)
+- [x] Second Internet provider added (dual-homing for HQ, Hall D and NOC)
+- [x] Stage 2: address ranges, VLANs and VLSM plan
+- [ ] Basic device configuration and hardening
+- [ ] VLANs, trunks, inter-VLAN routing, DHCP
+- [ ] OSPF, NAT, ISP failover
 - [ ] VPN to Hall D and Admin NOC
 - [ ] Python application
 - [ ] Optional extensions and IPv6
