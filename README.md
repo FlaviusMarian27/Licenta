@@ -16,6 +16,7 @@ The topology is designed from scratch. It started from the network built during 
 | 2 | [Etapa2-Adresare-VLAN.pdf](docs/Etapa2-Adresare-VLAN.pdf) | Changes since stage 1, address ranges, VLANs, VLSM, link addressing |
 | 3 | [Etapa3-Configurare-Cladirea-C.pdf](docs/Etapa3-Configurare-Cladirea-C.pdf) | Building C: base configuration, SSH, VLANs, trunk, tests |
 | 4 | [Etapa4-Configurare-Cladirea-B.pdf](docs/Etapa4-Configurare-Cladirea-B.pdf) | Building B: base configuration, SSH, VLANs, tests |
+| 5 | [Etapa5-Configurare-Cladirea-A.pdf](docs/Etapa5-Configurare-Cladirea-A.pdf) | Building A: EtherChannel, Rapid PVST+, trunks, servers, IT/R&D, tests |
 
 ## Scenario
 
@@ -108,7 +109,7 @@ The first digit of a VLAN ID is the building (1x = A, 2x = B, 3x = C, 4x = D). V
 | 999 | NATIVE | trunks | — | unused native VLAN | — |
 | 666 | BLACKHOLE | unused ports | — | — | — |
 
-In Building A the gateway is redundant (HSRP: `.1` virtual, `.2` SW-CORE1, `.3` SW-CORE2). Static devices use `.2–.5` (`.4–.5` in A); DHCP starts at `.6`. SW-MAIN-B and the routers are managed through their loopback addresses.
+In Building A the gateway is redundant (HSRP: `.1` virtual, `.2` SW-CORE1, `.3` SW-CORE2). Static devices use `.2–.5` (`.4–.5` in A); DHCP starts at `.6`. SW-MAIN-B and the routers are managed through their loopback addresses. The internal servers use `10.1.10.4` (DNS), `.5` (log), `.6` (management) and `.7` (file).
 
 ## Port mapping
 
@@ -279,7 +280,7 @@ It is developed on ADMIN-IT (inside the company) and then run from NOC-PC1 (the 
 - [x] Second edge router (R-EDGE2) and SW-DMZ added
 - [x] Stage 3: Building C configured (hardening, VLANs, trunk)
 - [x] Stage 4: Building B configured (hardening, VLANs)
-- [ ] Building A: core switches, EtherChannel, servers, IT/R&D
+- [x] Stage 5: Building A configured (core switches, EtherChannel, Rapid PVST+, server and IT/R&D access)
 - [ ] Hall D and NOC: basic configuration and VLANs
 - [ ] Inter-VLAN routing and DHCP
 - [ ] OSPF, NAT, ISP failover

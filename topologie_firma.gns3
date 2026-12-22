@@ -526,11 +526,11 @@
                     {
                         "adapter_number": 1,
                         "label": {
-                            "rotation": -20,
+                            "rotation": 0,
                             "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
                             "text": "Gi0/1",
-                            "x": 55,
-                            "y": -11
+                            "x": 77,
+                            "y": 2
                         },
                         "node_id": "90d8e3ab-d484-4bd7-a541-a2821338b8cd",
                         "port_number": 0
@@ -1078,11 +1078,11 @@
                     {
                         "adapter_number": 4,
                         "label": {
-                            "rotation": 0,
+                            "rotation": -20,
                             "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
                             "text": "Gi1/0",
-                            "x": 77,
-                            "y": 3
+                            "x": 57,
+                            "y": -12
                         },
                         "node_id": "90d8e3ab-d484-4bd7-a541-a2821338b8cd",
                         "port_number": 0
@@ -4075,9 +4075,9 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "34d020d6b112269a45887f186900f6e514b9678afad4366f57fc364ba8da8be4",
-                    "environment": null,
-                    "extra_hosts": null,
+                    "container_id": "2c1a4f94784c32422533ca73eb10789ec201271791894d375930c38c5c2393dc",
+                    "environment": "",
+                    "extra_hosts": "",
                     "extra_volumes": [],
                     "image": "debian:bookworm",
                     "mac_address": "02:42:dc:1f:2a:00",
@@ -4088,7 +4088,7 @@
                 "template_id": "ba2186fd-1cef-4ea5-a3ab-851369c218c9",
                 "width": 60,
                 "x": -194,
-                "y": 537,
+                "y": 536,
                 "z": 1
             },
             {
@@ -5984,5 +5984,5 @@
     "type": "topology",
     "variables": null,
     "version": "2.2.63",
-    "zoom": 74
+    "zoom": 67
 }
