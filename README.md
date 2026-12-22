@@ -12,11 +12,11 @@ The topology is designed from scratch. It started from the network built during 
 
 | Stage | Document | Contents |
 |---|---|---|
-| 1 | [Etapa1-Topologie.pdf](docs/Etapa1-Topologie.pdf) | Scenario, architecture, topology and design decisions |
-| 2 | [Etapa2-Adresare-VLAN.pdf](docs/Etapa2-Adresare-VLAN.pdf) | Changes since stage 1, address ranges, VLANs, VLSM, link addressing |
-| 3 | [Etapa3-Configurare-Cladirea-C.pdf](docs/Etapa3-Configurare-Cladirea-C.pdf) | Building C: base configuration, SSH, VLANs, trunk, tests |
-| 4 | [Etapa4-Configurare-Cladirea-B.pdf](docs/Etapa4-Configurare-Cladirea-B.pdf) | Building B: base configuration, SSH, VLANs, tests |
-| 5 | [Etapa5-Configurare-Cladirea-A.pdf](docs/Etapa5-Configurare-Cladirea-A.pdf) | Building A: EtherChannel, Rapid PVST+, trunks, servers, IT/R&D, tests |
+| 1 | [Etapa1-Topologie.pdf](Etape/Etapa1-Topologie.pdf) | Scenario, architecture, topology and design decisions |
+| 2 | [Etapa2-Adresare-VLAN.pdf](Etape/Etapa2-Adresare-VLAN.pdf) | Changes since stage 1, address ranges, VLANs, VLSM, link addressing |
+| 3 | [Etapa3-Configurare-Cladirea-C.pdf](Etape/Etapa3-Configurare-Cladirea-C.pdf) | Building C: base configuration, SSH, VLANs, trunk, tests |
+| 4 | [Etapa4-Configurare-Cladirea-B.pdf](Etape/Etapa4-Configurare-Cladirea-B.pdf) | Building B: base configuration, SSH, VLANs, tests |
+| 5 | [Etapa5-Configurare-Cladirea-A.pdf](Etape/Etapa5-Configurare-Cladirea-A.pdf) | Building A: EtherChannel, Rapid PVST+, trunks, servers, IT/R&D, tests |
 
 ## Scenario
 
@@ -63,7 +63,7 @@ Measured before ISP2 and R-EDGE2 were added, the full lab used about **half of 1
 
 ## Addressing plan
 
-Full details (gateways, DHCP pools, link and public addresses) are in the [stage 2 document](docs/Etapa2-Adresare-VLAN.pdf).
+Full details (gateways, DHCP pools, link and public addresses) are in the [stage 2 document](Etape/Etapa2-Adresare-VLAN.pdf).
 
 Internal addresses follow **`10.<building>.<VLAN>.<host>`**: for example, `10.2.22.15` is Building B, VLAN 22 (Finance), host 15.
 
