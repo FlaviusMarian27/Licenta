@@ -1,0 +1,21 @@
+2026-12-22T08:22:28.938Z HYPERVISOR: Release 0.2.25-amd64/Linux (tag 2023010200)
+2026-12-22T08:22:28.938Z HYPERVISOR: Started on IP = 127.0.0.1, TCP port = 33439.
+2026-12-22T08:22:28.946Z HYPERVISOR: exec_cmd: hypervisor version 
+2026-12-22T08:22:28.947Z HYPERVISOR: exec_cmd: hypervisor working_dir /home/flavius/Documents/Licenta_Marian_Flavius-Andrei/project-files/dynamips 
+2026-12-22T08:22:28.947Z GENERAL: working_dir=/home/flavius/Documents/Licenta_Marian_Flavius-Andrei/project-files/dynamips
+2026-12-22T08:22:28.947Z HYPERVISOR: exec_cmd: ethsw create SW-CALITATE 
+2026-12-22T08:22:31.559Z HYPERVISOR: exec_cmd: nio create_udp udp-46826e46-fd02-407e-80d1-b258da154b56 10099 127.0.0.1 10098 
+2026-12-22T08:22:31.559Z HYPERVISOR: exec_cmd: ethsw add_nio SW-CALITATE udp-46826e46-fd02-407e-80d1-b258da154b56 
+2026-12-22T08:22:31.578Z HYPERVISOR: exec_cmd: ethsw set_access_port SW-CALITATE udp-46826e46-fd02-407e-80d1-b258da154b56 30 
+2026-12-22T08:22:31.622Z HYPERVISOR: exec_cmd: nio create_udp udp-f5643150-f22f-4daf-a0f8-b1d29a734746 10100 127.0.0.1 10101 
+2026-12-22T08:22:31.622Z HYPERVISOR: exec_cmd: ethsw add_nio SW-CALITATE udp-f5643150-f22f-4daf-a0f8-b1d29a734746 
+2026-12-22T08:22:31.638Z HYPERVISOR: exec_cmd: ethsw set_access_port SW-CALITATE udp-f5643150-f22f-4daf-a0f8-b1d29a734746 30 
+2026-12-22T08:22:31.687Z HYPERVISOR: exec_cmd: nio create_udp udp-b01beb06-9c76-46c8-9103-16d0e765241f 10102 127.0.0.1 10103 
+2026-12-22T08:22:31.688Z HYPERVISOR: exec_cmd: ethsw add_nio SW-CALITATE udp-b01beb06-9c76-46c8-9103-16d0e765241f 
+2026-12-22T08:22:31.699Z HYPERVISOR: exec_cmd: ethsw set_access_port SW-CALITATE udp-b01beb06-9c76-46c8-9103-16d0e765241f 30 
+2026-12-22T08:22:31.749Z HYPERVISOR: exec_cmd: nio create_udp udp-53908f27-7133-4588-b46a-c682ea4a7ed4 10104 127.0.0.1 10105 
+2026-12-22T08:22:31.749Z HYPERVISOR: exec_cmd: ethsw add_nio SW-CALITATE udp-53908f27-7133-4588-b46a-c682ea4a7ed4 
+2026-12-22T08:22:31.760Z HYPERVISOR: exec_cmd: ethsw set_access_port SW-CALITATE udp-53908f27-7133-4588-b46a-c682ea4a7ed4 30 
+2026-12-22T08:22:31.809Z HYPERVISOR: exec_cmd: nio create_udp udp-0a2671ba-df87-465a-906a-5d043168e307 10106 127.0.0.1 10107 
+2026-12-22T08:22:31.809Z HYPERVISOR: exec_cmd: ethsw add_nio SW-CALITATE udp-0a2671ba-df87-465a-906a-5d043168e307 
+2026-12-22T08:22:31.820Z HYPERVISOR: exec_cmd: ethsw set_access_port SW-CALITATE udp-0a2671ba-df87-465a-906a-5d043168e307 30 
