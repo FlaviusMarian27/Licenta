@@ -17,6 +17,7 @@ The topology is designed from scratch. It started from the network built during 
 | 3 | [Etapa3-Configurare-Cladirea-C.pdf](Etape/Etapa3-Configurare-Cladirea-C.pdf) | Building C: base configuration, SSH, VLANs, trunk, tests |
 | 4 | [Etapa4-Configurare-Cladirea-B.pdf](Etape/Etapa4-Configurare-Cladirea-B.pdf) | Building B: base configuration, SSH, VLANs, tests |
 | 5 | [Etapa5-Configurare-Cladirea-A.pdf](Etape/Etapa5-Configurare-Cladirea-A.pdf) | Building A: EtherChannel, Rapid PVST+, trunks, servers, IT/R&D, tests |
+| 6 | [Etapa6-Configurare-Hala-D.pdf](Etape/Etapa6-Configurare-Hala-D.pdf) | Hall D: router-on-a-stick, VLANs, tests, troubleshooting |
 
 ## Scenario
 
@@ -281,8 +282,9 @@ It is developed on ADMIN-IT (inside the company) and then run from NOC-PC1 (the 
 - [x] Stage 3: Building C configured (hardening, VLANs, trunk)
 - [x] Stage 4: Building B configured (hardening, VLANs)
 - [x] Stage 5: Building A configured (core switches, EtherChannel, Rapid PVST+, server and IT/R&D access)
-- [ ] Hall D and NOC: basic configuration and VLANs
-- [ ] Inter-VLAN routing and DHCP
+- [x] Stage 6: Hall D configured (router-on-a-stick, VLANs)
+- [ ] NOC: basic configuration
+- [ ] Inter-VLAN routing in the campus (SVIs, HSRP) and DHCP
 - [ ] OSPF, NAT, ISP failover
 - [ ] VPN to Hall D and Admin NOC
 - [ ] Python application

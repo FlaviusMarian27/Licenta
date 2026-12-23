@@ -1,0 +1,46 @@
+2026-12-23T08:27:54.228Z HYPERVISOR: Release 0.2.25-amd64/Linux (tag 2023010200)
+2026-12-23T08:27:54.228Z HYPERVISOR: Started on IP = 127.0.0.1, TCP port = 59367.
+2026-12-23T08:27:54.228Z HYPERVISOR: exec_cmd: hypervisor version 
+2026-12-23T08:27:54.228Z HYPERVISOR: exec_cmd: hypervisor working_dir /home/flavius/Documents/Licenta_Marian_Flavius-Andrei/project-files/dynamips 
+2026-12-23T08:27:54.228Z GENERAL: working_dir=/home/flavius/Documents/Licenta_Marian_Flavius-Andrei/project-files/dynamips
+2026-12-23T08:27:54.228Z HYPERVISOR: exec_cmd: ethsw create SW-MAIN-D 
+2026-12-23T08:27:55.762Z HYPERVISOR: exec_cmd: nio create_udp udp-f84d7665-ce4f-4ef3-ac78-a99442e72b4c 10048 127.0.0.1 10049 
+2026-12-23T08:27:55.762Z HYPERVISOR: exec_cmd: ethsw add_nio SW-MAIN-D udp-f84d7665-ce4f-4ef3-ac78-a99442e72b4c 
+2026-12-23T08:27:55.779Z HYPERVISOR: exec_cmd: ethsw set_access_port SW-MAIN-D udp-f84d7665-ce4f-4ef3-ac78-a99442e72b4c 1 
+2026-12-23T08:27:55.847Z HYPERVISOR: exec_cmd: nio create_udp udp-2fe12858-0ca2-43ca-b22b-3bfafaf4352f 10051 127.0.0.1 10050 
+2026-12-23T08:27:55.847Z HYPERVISOR: exec_cmd: ethsw add_nio SW-MAIN-D udp-2fe12858-0ca2-43ca-b22b-3bfafaf4352f 
+2026-12-23T08:27:55.860Z HYPERVISOR: exec_cmd: ethsw set_access_port SW-MAIN-D udp-2fe12858-0ca2-43ca-b22b-3bfafaf4352f 1 
+2026-12-23T08:27:55.927Z HYPERVISOR: exec_cmd: nio create_udp udp-4c7a5570-945c-46ad-aa67-f43a2eb1583e 10053 127.0.0.1 10052 
+2026-12-23T08:27:55.927Z HYPERVISOR: exec_cmd: ethsw add_nio SW-MAIN-D udp-4c7a5570-945c-46ad-aa67-f43a2eb1583e 
+2026-12-23T08:27:55.941Z HYPERVISOR: exec_cmd: ethsw set_access_port SW-MAIN-D udp-4c7a5570-945c-46ad-aa67-f43a2eb1583e 1 
+2026-12-23T08:27:55.994Z HYPERVISOR: exec_cmd: nio create_udp udp-8b80f6bb-48be-4b10-a646-f929ce385b88 10055 127.0.0.1 10054 
+2026-12-23T08:27:55.994Z HYPERVISOR: exec_cmd: ethsw add_nio SW-MAIN-D udp-8b80f6bb-48be-4b10-a646-f929ce385b88 
+2026-12-23T08:27:56.001Z HYPERVISOR: exec_cmd: ethsw set_access_port SW-MAIN-D udp-8b80f6bb-48be-4b10-a646-f929ce385b88 1 
+2026-12-23T09:09:28.321Z HYPERVISOR: exec_cmd: ethsw remove_nio SW-MAIN-D udp-2fe12858-0ca2-43ca-b22b-3bfafaf4352f 
+2026-12-23T09:09:28.325Z HYPERVISOR: exec_cmd: nio delete udp-2fe12858-0ca2-43ca-b22b-3bfafaf4352f 
+2026-12-23T09:09:32.034Z HYPERVISOR: exec_cmd: ethsw remove_nio SW-MAIN-D udp-f84d7665-ce4f-4ef3-ac78-a99442e72b4c 
+2026-12-23T09:09:32.036Z HYPERVISOR: exec_cmd: nio delete udp-f84d7665-ce4f-4ef3-ac78-a99442e72b4c 
+2026-12-23T09:12:53.530Z HYPERVISOR: exec_cmd: ethsw remove_nio SW-MAIN-D udp-8b80f6bb-48be-4b10-a646-f929ce385b88 
+2026-12-23T09:12:53.548Z HYPERVISOR: exec_cmd: nio delete udp-8b80f6bb-48be-4b10-a646-f929ce385b88 
+2026-12-23T09:12:56.748Z HYPERVISOR: exec_cmd: ethsw remove_nio SW-MAIN-D udp-4c7a5570-945c-46ad-aa67-f43a2eb1583e 
+2026-12-23T09:12:56.751Z HYPERVISOR: exec_cmd: nio delete udp-4c7a5570-945c-46ad-aa67-f43a2eb1583e 
+2026-12-23T09:15:04.464Z HYPERVISOR: exec_cmd: nio create_udp udp-ec096def-a104-4d1e-8a67-b07465b7a932 10053 127.0.0.1 10052 
+2026-12-23T09:15:04.464Z HYPERVISOR: exec_cmd: ethsw add_nio SW-MAIN-D udp-ec096def-a104-4d1e-8a67-b07465b7a932 
+2026-12-23T09:15:04.475Z HYPERVISOR: exec_cmd: ethsw set_access_port SW-MAIN-D udp-ec096def-a104-4d1e-8a67-b07465b7a932 40 
+2026-12-23T09:16:23.979Z HYPERVISOR: exec_cmd: nio create_udp udp-2d91dc33-6ecb-4394-bac2-3b1f368a69a3 10054 127.0.0.1 10055 
+2026-12-23T09:16:23.979Z HYPERVISOR: exec_cmd: ethsw add_nio SW-MAIN-D udp-2d91dc33-6ecb-4394-bac2-3b1f368a69a3 
+2026-12-23T09:16:23.988Z HYPERVISOR: exec_cmd: ethsw set_dot1q_port SW-MAIN-D udp-2d91dc33-6ecb-4394-bac2-3b1f368a69a3 999 
+2026-12-23T09:16:34.952Z HYPERVISOR: exec_cmd: nio create_udp udp-f71389dd-f50c-4c0c-9976-ca1e7c34dbfd 10057 127.0.0.1 10056 
+2026-12-23T09:16:34.952Z HYPERVISOR: exec_cmd: ethsw add_nio SW-MAIN-D udp-f71389dd-f50c-4c0c-9976-ca1e7c34dbfd 
+2026-12-23T09:16:34.953Z HYPERVISOR: exec_cmd: ethsw set_access_port SW-MAIN-D udp-f71389dd-f50c-4c0c-9976-ca1e7c34dbfd 41 
+2026-12-23T09:18:34.856Z HYPERVISOR: exec_cmd: nio create_udp udp-e759962d-4560-4b78-ba5f-e557fb040c5b 10063 127.0.0.1 10062 
+2026-12-23T09:18:34.857Z HYPERVISOR: exec_cmd: ethsw add_nio SW-MAIN-D udp-e759962d-4560-4b78-ba5f-e557fb040c5b 
+2026-12-23T09:18:34.871Z HYPERVISOR: exec_cmd: ethsw set_access_port SW-MAIN-D udp-e759962d-4560-4b78-ba5f-e557fb040c5b 43 
+2026-12-23T09:33:07.801Z HYPERVISOR: exec_cmd: ethsw remove_nio SW-MAIN-D udp-e759962d-4560-4b78-ba5f-e557fb040c5b 
+2026-12-23T09:33:07.810Z HYPERVISOR: exec_cmd: nio delete udp-e759962d-4560-4b78-ba5f-e557fb040c5b 
+2026-12-23T09:33:22.176Z HYPERVISOR: exec_cmd: ethsw set_dot1q_port SW-MAIN-D udp-2d91dc33-6ecb-4394-bac2-3b1f368a69a3 999 
+2026-12-23T09:33:22.176Z HYPERVISOR: exec_cmd: ethsw set_access_port SW-MAIN-D udp-ec096def-a104-4d1e-8a67-b07465b7a932 40 
+2026-12-23T09:33:22.177Z HYPERVISOR: exec_cmd: ethsw set_access_port SW-MAIN-D udp-f71389dd-f50c-4c0c-9976-ca1e7c34dbfd 41 
+2026-12-23T09:33:30.404Z HYPERVISOR: exec_cmd: nio create_udp udp-6e7e10d8-8981-4277-b338-3e84f8a56ec3 10062 127.0.0.1 10063 
+2026-12-23T09:33:30.404Z HYPERVISOR: exec_cmd: ethsw add_nio SW-MAIN-D udp-6e7e10d8-8981-4277-b338-3e84f8a56ec3 
+2026-12-23T09:33:30.412Z HYPERVISOR: exec_cmd: ethsw set_access_port SW-MAIN-D udp-6e7e10d8-8981-4277-b338-3e84f8a56ec3 42 

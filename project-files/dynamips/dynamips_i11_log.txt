@@ -1,0 +1,15 @@
+2026-12-23T08:27:54.741Z HYPERVISOR: Release 0.2.25-amd64/Linux (tag 2023010200)
+2026-12-23T08:27:54.741Z HYPERVISOR: Started on IP = 127.0.0.1, TCP port = 46325.
+2026-12-23T08:27:54.750Z HYPERVISOR: exec_cmd: hypervisor version 
+2026-12-23T08:27:54.751Z HYPERVISOR: exec_cmd: hypervisor working_dir /home/flavius/Documents/Licenta_Marian_Flavius-Andrei/project-files/dynamips 
+2026-12-23T08:27:54.751Z GENERAL: working_dir=/home/flavius/Documents/Licenta_Marian_Flavius-Andrei/project-files/dynamips
+2026-12-23T08:27:54.751Z HYPERVISOR: exec_cmd: ethsw create SW-DMZ 
+2026-12-23T08:27:58.476Z HYPERVISOR: exec_cmd: nio create_udp udp-3fe7269c-f4a9-4aa1-a23f-a47077258167 10142 127.0.0.1 10143 
+2026-12-23T08:27:58.476Z HYPERVISOR: exec_cmd: ethsw add_nio SW-DMZ udp-3fe7269c-f4a9-4aa1-a23f-a47077258167 
+2026-12-23T08:27:58.493Z HYPERVISOR: exec_cmd: ethsw set_access_port SW-DMZ udp-3fe7269c-f4a9-4aa1-a23f-a47077258167 13 
+2026-12-23T08:27:58.551Z HYPERVISOR: exec_cmd: nio create_udp udp-8d69e5f5-e6b8-4ad6-a429-0ab1eef8f202 10144 127.0.0.1 10145 
+2026-12-23T08:27:58.551Z HYPERVISOR: exec_cmd: ethsw add_nio SW-DMZ udp-8d69e5f5-e6b8-4ad6-a429-0ab1eef8f202 
+2026-12-23T08:27:58.553Z HYPERVISOR: exec_cmd: ethsw set_access_port SW-DMZ udp-8d69e5f5-e6b8-4ad6-a429-0ab1eef8f202 13 
+2026-12-23T08:27:58.612Z HYPERVISOR: exec_cmd: nio create_udp udp-85d2f989-4d23-4721-ad0f-e81617b5ebab 10146 127.0.0.1 10147 
+2026-12-23T08:27:58.612Z HYPERVISOR: exec_cmd: ethsw add_nio SW-DMZ udp-85d2f989-4d23-4721-ad0f-e81617b5ebab 
+2026-12-23T08:27:58.614Z HYPERVISOR: exec_cmd: ethsw set_access_port SW-DMZ udp-85d2f989-4d23-4721-ad0f-e81617b5ebab 13 
