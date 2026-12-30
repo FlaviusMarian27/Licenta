@@ -1,0 +1,15 @@
+2026-12-30T09:54:45.391Z HYPERVISOR: Release 0.2.25-amd64/Linux (tag 2023010200)
+2026-12-30T09:54:45.391Z HYPERVISOR: Started on IP = 127.0.0.1, TCP port = 51203.
+2026-12-30T09:54:45.399Z HYPERVISOR: exec_cmd: hypervisor version 
+2026-12-30T09:54:45.400Z HYPERVISOR: exec_cmd: hypervisor working_dir /home/flavius/Documents/Licenta_Marian_Flavius-Andrei/project-files/dynamips 
+2026-12-30T09:54:45.400Z GENERAL: working_dir=/home/flavius/Documents/Licenta_Marian_Flavius-Andrei/project-files/dynamips
+2026-12-30T09:54:45.400Z HYPERVISOR: exec_cmd: ethsw create SW-VNZ 
+2026-12-30T09:54:48.238Z HYPERVISOR: exec_cmd: nio create_udp udp-ea5f85bb-3d3e-49cb-8488-2c563c6fbecc 10106 127.0.0.1 10107 
+2026-12-30T09:54:48.238Z HYPERVISOR: exec_cmd: ethsw add_nio SW-VNZ udp-ea5f85bb-3d3e-49cb-8488-2c563c6fbecc 
+2026-12-30T09:54:48.252Z HYPERVISOR: exec_cmd: ethsw set_access_port SW-VNZ udp-ea5f85bb-3d3e-49cb-8488-2c563c6fbecc 23 
+2026-12-30T09:54:48.298Z HYPERVISOR: exec_cmd: nio create_udp udp-0c865c34-9b00-402a-89a6-ad7cfc308adb 10108 127.0.0.1 10109 
+2026-12-30T09:54:48.299Z HYPERVISOR: exec_cmd: ethsw add_nio SW-VNZ udp-0c865c34-9b00-402a-89a6-ad7cfc308adb 
+2026-12-30T09:54:48.313Z HYPERVISOR: exec_cmd: ethsw set_access_port SW-VNZ udp-0c865c34-9b00-402a-89a6-ad7cfc308adb 23 
+2026-12-30T09:54:48.361Z HYPERVISOR: exec_cmd: nio create_udp udp-27100ec1-ba84-4663-85e4-fed753794f42 10110 127.0.0.1 10111 
+2026-12-30T09:54:48.361Z HYPERVISOR: exec_cmd: ethsw add_nio SW-VNZ udp-27100ec1-ba84-4663-85e4-fed753794f42 
+2026-12-30T09:54:48.373Z HYPERVISOR: exec_cmd: ethsw set_access_port SW-VNZ udp-27100ec1-ba84-4663-85e4-fed753794f42 23 

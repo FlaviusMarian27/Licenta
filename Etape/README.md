@@ -20,6 +20,7 @@ The topology is designed from scratch. It started from the network built during 
 | 6 | [Etapa6-Configurare-Hala-D.pdf](Etape/Etapa6-Configurare-Hala-D.pdf) | Hall D: router-on-a-stick, VLANs, tests, troubleshooting |
 | 7 | [Etapa7-Rutare-Campus.pdf](Etape/Etapa7-Rutare-Campus.pdf) | Campus routing: SVIs, HSRP, routed links, multi-area OSPF, failover tests |
 | 8 | [Etapa8-Iesire-Internet.pdf](Etape/Etapa8-Iesire-Internet.pdf) | Internet edge: ISPs, default route with IP SLA, NAT/PAT, DMZ, ISP failover test |
+| 9 | [Etapa9-VPN-Hala-NOC.pdf](Etape/Etapa9-VPN-Hala-NOC.pdf) | Hall D and NOC: dual-ISP Internet, GRE over IPsec (IKEv2), OSPF over VPN, failover tests |
 
 ## Scenario
 
@@ -285,11 +286,11 @@ It is developed on ADMIN-IT (inside the company) and then run from NOC-PC1 (the 
 - [x] Stage 4: Building B configured (hardening, VLANs)
 - [x] Stage 5: Building A configured (core switches, EtherChannel, Rapid PVST+, server and IT/R&D access)
 - [x] Stage 6: Hall D configured (router-on-a-stick, VLANs)
-- [ ] NOC: basic configuration
 - [x] Stage 7: campus routing (SVIs, HSRP, routed links, multi-area OSPF) with failover tests
 - [x] Stage 8: Internet edge (default route with IP SLA tracking, NAT/PAT, DMZ) with ISP failover test
+- [x] Stage 9: Hall D and NOC connected (dual ISP, GRE over IPsec, OSPF over VPN) with failover tests
 - [ ] DHCP
-- [ ] VPN to Hall D and Admin NOC
+- [ ] Security: ACLs (OT, IoT, Guest, DMZ), port security, DHCP snooping
 - [ ] Python application
 - [ ] Optional extensions and IPv6
 - [ ] Thesis write-up

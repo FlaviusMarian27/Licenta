@@ -1,0 +1,15 @@
+2026-12-30T09:54:45.291Z HYPERVISOR: Release 0.2.25-amd64/Linux (tag 2023010200)
+2026-12-30T09:54:45.291Z HYPERVISOR: Started on IP = 127.0.0.1, TCP port = 38347.
+2026-12-30T09:54:45.300Z HYPERVISOR: exec_cmd: hypervisor version 
+2026-12-30T09:54:45.301Z HYPERVISOR: exec_cmd: hypervisor working_dir /home/flavius/Documents/Licenta_Marian_Flavius-Andrei/project-files/dynamips 
+2026-12-30T09:54:45.301Z GENERAL: working_dir=/home/flavius/Documents/Licenta_Marian_Flavius-Andrei/project-files/dynamips
+2026-12-30T09:54:45.301Z HYPERVISOR: exec_cmd: ethsw create SW1-PROD 
+2026-12-30T09:54:48.791Z HYPERVISOR: exec_cmd: nio create_udp udp-c1a990dc-c107-4866-92f7-6f9f4a14c6c3 10127 127.0.0.1 10126 
+2026-12-30T09:54:48.792Z HYPERVISOR: exec_cmd: ethsw add_nio SW1-PROD udp-c1a990dc-c107-4866-92f7-6f9f4a14c6c3 
+2026-12-30T09:54:48.799Z HYPERVISOR: exec_cmd: ethsw set_access_port SW1-PROD udp-c1a990dc-c107-4866-92f7-6f9f4a14c6c3 40 
+2026-12-30T09:54:48.848Z HYPERVISOR: exec_cmd: nio create_udp udp-e272f484-519a-4314-bef8-419abe39df97 10129 127.0.0.1 10128 
+2026-12-30T09:54:48.848Z HYPERVISOR: exec_cmd: ethsw add_nio SW1-PROD udp-e272f484-519a-4314-bef8-419abe39df97 
+2026-12-30T09:54:48.860Z HYPERVISOR: exec_cmd: ethsw set_access_port SW1-PROD udp-e272f484-519a-4314-bef8-419abe39df97 40 
+2026-12-30T09:54:48.906Z HYPERVISOR: exec_cmd: nio create_udp udp-ec5c45ee-0963-445b-a002-e63a02b4d605 10130 127.0.0.1 10131 
+2026-12-30T09:54:48.906Z HYPERVISOR: exec_cmd: ethsw add_nio SW1-PROD udp-ec5c45ee-0963-445b-a002-e63a02b4d605 
+2026-12-30T09:54:48.921Z HYPERVISOR: exec_cmd: ethsw set_access_port SW1-PROD udp-ec5c45ee-0963-445b-a002-e63a02b4d605 40 

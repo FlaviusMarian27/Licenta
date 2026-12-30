@@ -1,0 +1,18 @@
+2026-12-30T09:54:45.264Z HYPERVISOR: Release 0.2.25-amd64/Linux (tag 2023010200)
+2026-12-30T09:54:45.264Z HYPERVISOR: Started on IP = 127.0.0.1, TCP port = 37489.
+2026-12-30T09:54:45.272Z HYPERVISOR: exec_cmd: hypervisor version 
+2026-12-30T09:54:45.272Z HYPERVISOR: exec_cmd: hypervisor working_dir /home/flavius/Documents/Licenta_Marian_Flavius-Andrei/project-files/dynamips 
+2026-12-30T09:54:45.272Z GENERAL: working_dir=/home/flavius/Documents/Licenta_Marian_Flavius-Andrei/project-files/dynamips
+2026-12-30T09:54:45.272Z HYPERVISOR: exec_cmd: ethsw create SW-MAIN-D 
+2026-12-30T09:54:48.925Z HYPERVISOR: exec_cmd: nio create_udp udp-6fb522c0-29df-4f7a-9ac7-66cd1183bd5a 10131 127.0.0.1 10130 
+2026-12-30T09:54:48.925Z HYPERVISOR: exec_cmd: ethsw add_nio SW-MAIN-D udp-6fb522c0-29df-4f7a-9ac7-66cd1183bd5a 
+2026-12-30T09:54:48.931Z HYPERVISOR: exec_cmd: ethsw set_access_port SW-MAIN-D udp-6fb522c0-29df-4f7a-9ac7-66cd1183bd5a 40 
+2026-12-30T09:54:48.977Z HYPERVISOR: exec_cmd: nio create_udp udp-abdc0c86-da00-43cd-9791-51a35b27bf23 10132 127.0.0.1 10133 
+2026-12-30T09:54:48.977Z HYPERVISOR: exec_cmd: ethsw add_nio SW-MAIN-D udp-abdc0c86-da00-43cd-9791-51a35b27bf23 
+2026-12-30T09:54:48.991Z HYPERVISOR: exec_cmd: ethsw set_dot1q_port SW-MAIN-D udp-abdc0c86-da00-43cd-9791-51a35b27bf23 999 
+2026-12-30T09:54:49.060Z HYPERVISOR: exec_cmd: nio create_udp udp-bb4dd4e4-4527-429d-9ae3-b612f2a20989 10135 127.0.0.1 10134 
+2026-12-30T09:54:49.060Z HYPERVISOR: exec_cmd: ethsw add_nio SW-MAIN-D udp-bb4dd4e4-4527-429d-9ae3-b612f2a20989 
+2026-12-30T09:54:49.072Z HYPERVISOR: exec_cmd: ethsw set_access_port SW-MAIN-D udp-bb4dd4e4-4527-429d-9ae3-b612f2a20989 41 
+2026-12-30T09:54:49.420Z HYPERVISOR: exec_cmd: nio create_udp udp-f46baafa-e3a1-4cf3-ab86-cf99c90f890e 10146 127.0.0.1 10147 
+2026-12-30T09:54:49.420Z HYPERVISOR: exec_cmd: ethsw add_nio SW-MAIN-D udp-f46baafa-e3a1-4cf3-ab86-cf99c90f890e 
+2026-12-30T09:54:49.435Z HYPERVISOR: exec_cmd: ethsw set_access_port SW-MAIN-D udp-f46baafa-e3a1-4cf3-ab86-cf99c90f890e 42 
